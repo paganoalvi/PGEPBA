@@ -1,0 +1,257 @@
+<script> 
+    //DESCRIPCION DE AYUDA: Para manejar tu información, tenés un apartado de gestión y otro de resultados, donde encontrarás modelos de formularios predefinidos que podés completar para gestionar
+    //tus datos. En el formulario de cantidad de insumos, encontrarás 5 ítems con sus cantidades como ejemplo, listos para que les pongas el nombre que prefieras y en la sección de resultados, 
+    //visualizar estos datos.
+      
+
+    //////////////////////////////////////////////////////////////
+    // EVENTO PARA OCULTAR Y MOSTRAR LAS PAGINAS CORRESPONDIENTES
+    //////////////////////////////////////////////////////////////
+    function mostrarPagina(id, navegador) {
+      document.startViewTransition(() => {
+        // Ocultar todos los divs(páginas) de contenido
+        const secciones = document.querySelectorAll('.contenido');
+        secciones.forEach(sec => sec.classList.remove('visible'));
+
+        // Mostrar solo la seleccionada
+        document.getElementById(id).classList.add('visible');
+      })
+  
+      //Estila el Header de la sección donde se encuentra el usuario
+      navegador.parentElement.querySelectorAll('li').forEach(li => li.classList.remove('activo'));
+      navegador.classList.add('activo');
+
+      // Controlar visibilidad del botón(svg(flechita)) "volver"
+      const botonVolver = document.querySelector('#nav-inicio');
+      if (id === 'definirProducto') {
+        botonVolver.classList.add('show');
+      } else {
+        botonVolver.classList.remove('show');
+      }
+    }       
+
+    /////////////////////////////////////////////////////
+    //FUNCIONES REPETIR PARA REPETIR FORMULARIO////////////////////
+    /////////////////////////////////////////////////////
+    function repetirCompras(){
+      google.script.run.envioRespuestasCompras()
+      alert("Formulario ventas Repetido con exito")
+    }
+    function repetirVentas(){
+      google.script.run.envioRespuestasVentas()
+      alert("Formulario ventas Repetido con exito")
+    }
+    function repetirProduccion(){
+      google.script.run.envioRespuestasProduccion()
+      alert("Formulario ventas Repetido con exito")
+    }
+    function repetirCostoFijo(){
+      google.script.run.envioRespuestasCostoFijo()
+      alert("Formulario ventas Repetido con exito")
+    }   
+
+    
+    function abrirModal(numeroForm) {
+      document.getElementById('modalOverlay').style.display = 'flex';
+      const nombreLabel = document.getElementById('textoSegunForm')
+      switch (numeroForm){
+        case 10: 
+          nombreLabel.textContent = "compras:"
+          break;
+        case 20: 
+          nombreLabel.textContent = "producción:"
+          break;
+        case 30: 
+          nombreLabel.textContent = "ventas:"
+          break;
+        case 40: 
+          nombreLabel.textContent = "costo-fijo:"
+          break; 
+      }
+    }
+    function seleccionarBotonPrellenado(boton) {
+      const botones = document.querySelectorAll('.selector button');
+      botones.forEach(b => b.classList.remove('activo'));
+      boton.classList.add('activo');
+    }
+    function cerrarModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
+
+    ///////////////////////////////////////////////////////////////////////////
+
+    function aceptarYguardarModal() {
+      const nombre = document.getElementById('entrada').value
+      const formElegido = document.getElementById('textoSegunForm').textContent
+      const botonActivo = document.querySelector('.selector button.activo');
+      const bId = botonActivo.id
+      const numeroId = parseInt(bId.match(/\d+$/)[0])
+      let numeroFinal
+      let botonGuardado
+      let enlaceAGuardar
+      if (botonActivo) {
+        switch (formElegido){
+        case "compras:":
+          numeroFinal = 0 + (numeroId - 1)
+          botonGuardado = document.getElementById(`e${numeroFinal}`)
+          botonGuardado.textContent = nombre
+          google.script.run.withSuccessHandler(function(enlaceAGuardar) {
+            imprimirDatosPrellenadoProperties(enlaceAGuardar,nombre,numeroFinal)
+            botonGuardado.onclick = function () {
+              window.open(enlaceAGuardar, '_blank');
+            };
+            document.getElementById('modalOverlay').style.display = 'none';
+          })
+          .enlacePrellenadoCompras();
+          break;
+        case "producción:":
+           numeroFinal = 4 + (numeroId - 1)
+          botonGuardado = document.getElementById(`e${numeroFinal}`)
+          botonGuardado.textContent = nombre
+          google.script.run.withSuccessHandler(function(enlaceAGuardar) {
+            imprimirDatosPrellenadoProperties(enlaceAGuardar,nombre,numeroFinal)
+            botonGuardado.onclick = function () {
+              window.open(enlaceAGuardar, '_blank');
+            };
+            document.getElementById('modalOverlay').style.display = 'none';
+          })
+          .enlacePrellenadoProduccion();
+          break;
+        case "ventas:":
+          numeroFinal = 8 + (numeroId - 1)
+          botonGuardado = document.getElementById(`e${numeroFinal}`)
+          botonGuardado.textContent = nombre
+          google.script.run.withSuccessHandler(function(enlaceAGuardar) {
+            imprimirDatosPrellenadoProperties(enlaceAGuardar,nombre,numeroFinal)
+            botonGuardado.onclick = function () {
+              window.open(enlaceAGuardar, '_blank');
+            };
+            document.getElementById('modalOverlay').style.display = 'none';
+          })
+          .enlacePrellenadoVentas();
+          break;
+        case "costo-fijo:":
+          numeroFinal = 12 + (numeroId - 1)
+          botonGuardado = document.getElementById(`e${numeroFinal}`)
+          botonGuardado.textContent = nombre
+          google.script.run.withSuccessHandler(function(enlaceAGuardar) {
+            imprimirDatosPrellenadoProperties(enlaceAGuardar,nombre,numeroFinal)
+            botonGuardado.onclick = function () {
+              window.open(enlaceAGuardar, '_blank');
+            };
+            document.getElementById('modalOverlay').style.display = 'none';
+          })
+          .enlacePrellenadoCostoFijo();
+          break;
+        }
+        mostrarAlertaTemporal("Por favor espere - guardando form", 7000);
+      }else{
+        alert("Porfavor seleccione un boton donde guardarlo");
+      }
+    }
+
+    function imprimirDatosPrellenadoProperties(enlace,name,num){
+
+      google.script.run.aplicarDatosPropertiesPrellenado(enlace,name,num);
+    }
+
+    
+
+    function mostrarAlertaTemporal(mensaje, duracionMs = 2000) {
+      const alerta = document.getElementById("alertaTemporal");
+      const overlay = document.getElementById("overlayBloqueo");
+
+      alerta.textContent = mensaje;
+
+      overlay.style.display = "block"; // Bloquea el fondo
+      alerta.style.display = "block";  // Muestra el mensaje
+
+      setTimeout(() => {
+        alerta.style.display = "none";
+        overlay.style.display = "none";
+      }, duracionMs);
+    }
+
+
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    //-----------Enviar datos del formulario------------//
+    document.getElementById("form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const datos = new FormData(form);
+
+      const fechaPago = datos.get("fechaPago");
+      const nombreEmpleado = datos.get("Nempleado");
+      const cantServicios = datos.getAll("Nservicios[]");
+      const sueldo = datos.get("Nsueldo");
+      const sueldoEntreCantServicios = sueldo / cantServicios.length;
+      const letraExactaQuery =await columnaExactaEmpleado(nombreEmpleado);
+      const servYpagosHoras = {};
+      console.log(nombreEmpleado);
+      console.log(letraExactaQuery);
+      for (const servicio of cantServicios) {
+        const response = await fetchSheetData(
+          'Pago de Sueldos',
+          `SELECT ${letraExactaQuery} WHERE F = '${servicio}'`
+        );
+
+        const data = response.getDataTable();
+
+        if (data.getNumberOfRows() > 0 && data.getNumberOfColumns() > 0) {
+          const horas = data.getValue(0, 0);
+          const sueldoPorHora = `#${parseInt(sueldoEntreCantServicios / horas)}`;
+          servYpagosHoras[servicio] = sueldoPorHora;
+        } else {
+          console.log("No se encontraron datos para:", servicio);
+        }
+      }
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.orig = submitBtn.textContent;
+        submitBtn.textContent = "Guardando...";
+      }
+      const serviciosAnidados = cantServicios.join(",")
+      google.script.run.withSuccessHandler(function(){
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitBtn.dataset.orig || "Enviar";
+          }     
+            form.reset();
+      }).gestionarPagoSueldo(nombreEmpleado,servYpagosHoras,sueldo,idParaGraficoPrueba,serviciosAnidados);
+    });
+
+//////////FUNCION  ELIMINAR TODO O RESETEO//////////////////////
+
+
+
+
+    //Reiniciar el Script desde 0
+    document.getElementById('delete-btn').addEventListener('click', () => {
+      Swal.fire({
+        title: '¡Atención!',
+        text: "Esta acción borra todos tus datos recopilados hasta el momento y empezas desde cero",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, reiniciar',
+        cancelButtonText: 'Cancelar'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire(
+            'Reseteando',
+            'Por favor recagar la pagina para terminar con la reinstalación',
+            'success'
+          )
+          limpiar();
+        }
+      });
+    });
+
+    function limpiar(){
+      google.script.run.limpiezaParaPagina();
+    }
+    
+</script>

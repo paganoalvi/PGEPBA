@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+
+# Configuración local de clasp (contiene el scriptId de cada entorno)
+.clasp.json
+.clasprc.json
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

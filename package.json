@@ -1,0 +1,22 @@
+{
+  "name": "portal-gestion-emprendimientos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal de Gestión de Emprendimientos (Provincia de Buenos Aires) sobre Google Apps Script",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint apps",
+    "lint:fix": "eslint apps --fix",
+    "login": "clasp login",
+    "push:bienes": "cd apps/productor-bienes && clasp push",
+    "push:servicios": "cd apps/prestador-servicios && clasp push",
+    "pull:bienes": "cd apps/productor-bienes && clasp pull",
+    "pull:servicios": "cd apps/prestador-servicios && clasp pull"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@google/clasp": "^3.4.1",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0"
+  }
+}
