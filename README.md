@@ -9,9 +9,38 @@
 [![clasp](https://img.shields.io/badge/deploy-clasp-34A853)](https://github.com/google/clasp)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-yellow.svg)](LICENSE)
 
-[Portal de usuarios](https://sites.google.com/view/portalgestion/inicio) · [Arquitectura](docs/arquitectura.md) · [Despliegue](docs/despliegue.md) · [Permisos](docs/permisos.md)
+[Portal de usuarios](https://sites.google.com/view/portalgestion/inicio) · [Versión mobile 📱](#-lo-que-se-viene-versión-mobile) · [Arquitectura](docs/arquitectura.md) · [Despliegue](docs/despliegue.md) · [Permisos](docs/permisos.md)
 
 </div>
+
+---
+
+## 📱 Lo que se viene: versión mobile
+
+Estamos desarrollando la **nueva versión del portal como app para Android**. Mantiene la identidad visual y la lógica de negocio, pero deja atrás las limitaciones de Google Forms y Sheets.
+
+<div align="center">
+
+[![Descargar APK de prueba](https://img.shields.io/badge/Descargar-APK%20de%20prueba-c44384?style=for-the-badge&logo=android&logoColor=white)](https://drive.google.com/drive/folders/1ViRw0z5d4KDwoDuKwh_sy7y8LsGgKHmn?usp=sharing)
+
+<img src="docs/img/mobile/bienvenida.png" width="200" alt="Pantalla de bienvenida">&nbsp;
+<img src="docs/img/mobile/inicio.png" width="200" alt="Inicio con el resultado del mes y el punto de equilibrio">&nbsp;
+<img src="docs/img/mobile/registrar-venta.png" width="200" alt="Formulario de nueva venta">&nbsp;
+<img src="docs/img/mobile/punto-equilibrio.png" width="200" alt="Detalle del punto de equilibrio">
+
+</div>
+
+| Hoy (Apps Script) | Versión mobile |
+|---|---|
+| Instalación de ~3 minutos con triggers encadenados | Tu espacio se crea al instante |
+| Google Forms genéricos | Formularios propios que validan en el momento (stock disponible, insumos de la receta) |
+| Resultados que tardan en actualizarse en Sheets | Stock, costos y punto de equilibrio recalculados al instante |
+| Requiere conexión | Funciona sin conexión |
+| Hoja de Resultados compartida por enlace | Exportación a Excel bajo demanda, compatible con Google Sheets |
+
+**Cómo probarla:** descargá `app-debug.apk` desde el enlace, abrila en un celular Android y aceptá instalar apps de origen desconocido. Después tocá **"Explorar con datos de ejemplo"** para recorrerla con un emprendimiento ficticio que tiene 6 meses de historia.
+
+> Es un **prototipo de demostración**: el ingreso es simulado y los datos se guardan solo en el celular. Por ahora incluye el modelo *Productor de bienes*. Construido con Angular, Ionic y Capacitor.
 
 ---
 

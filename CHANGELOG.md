@@ -11,6 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Los HTML del cliente se renombran para coincidir con sus `include()` (`javascript`, `javascriptReceta`, `javascriptGraficos` y `javascriptSelects`).
 
 ### Agregado
+- Sección "Lo que se viene" en el README: prototipo de la versión mobile (Android) con capturas y enlace a la APK de prueba.
 - `appsscript.json` por modelo (runtime V8, zona horaria `America/Argentina/Buenos_Aires` y configuración de la web app).
 - Soporte para clasp (`.clasp.json.example` y scripts de npm).
 - ESLint y CI de GitHub Actions.
