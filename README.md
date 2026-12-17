@@ -108,7 +108,7 @@ Ver [CONTRIBUTING.md](CONTRIBUTING.md). Los cambios se registran en [CHANGELOG.m
 
 ---
 
-## 📱 Lo que se viene: versión mobile
+## 📱 Versión mobile
 
 Estamos desarrollando la **nueva versión del portal como app para Android**. Mantiene la identidad visual y la lógica de negocio, pero deja atrás las limitaciones de Google Forms y Sheets.
 
