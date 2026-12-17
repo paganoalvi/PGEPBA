@@ -15,35 +15,6 @@
 
 ---
 
-## 📱 Lo que se viene: versión mobile
-
-Estamos desarrollando la **nueva versión del portal como app para Android**. Mantiene la identidad visual y la lógica de negocio, pero deja atrás las limitaciones de Google Forms y Sheets.
-
-<div align="center">
-
-[![Descargar APK de prueba](https://img.shields.io/badge/Descargar-APK%20de%20prueba-c44384?style=for-the-badge&logo=android&logoColor=white)](https://drive.google.com/drive/folders/1ViRw0z5d4KDwoDuKwh_sy7y8LsGgKHmn?usp=sharing)
-
-<img src="docs/img/mobile/bienvenida.png" width="200" alt="Pantalla de bienvenida">&nbsp;
-<img src="docs/img/mobile/inicio.png" width="200" alt="Inicio con el resultado del mes y el punto de equilibrio">&nbsp;
-<img src="docs/img/mobile/registrar-venta.png" width="200" alt="Formulario de nueva venta">&nbsp;
-<img src="docs/img/mobile/punto-equilibrio.png" width="200" alt="Detalle del punto de equilibrio">
-
-</div>
-
-| Hoy (Apps Script) | Versión mobile |
-|---|---|
-| Instalación de ~3 minutos con triggers encadenados | Tu espacio se crea al instante |
-| Google Forms genéricos | Formularios propios que validan en el momento (stock disponible, insumos de la receta) |
-| Resultados que tardan en actualizarse en Sheets | Stock, costos y punto de equilibrio recalculados al instante |
-| Requiere conexión | Funciona sin conexión |
-| Hoja de Resultados compartida por enlace | Exportación a Excel bajo demanda, compatible con Google Sheets |
-
-**Cómo probarla:** descargá `app-debug.apk` desde el enlace, abrila en un celular Android y aceptá instalar apps de origen desconocido. Después tocá **"Explorar con datos de ejemplo"** para recorrerla con un emprendimiento ficticio que tiene 6 meses de historia.
-
-> Es un **prototipo de demostración**: el ingreso es simulado y los datos se guardan solo en el celular. Por ahora incluye el modelo *Productor de bienes*. Construido con Angular, Ionic y Capacitor.
-
----
-
 ## ¿Qué es?
 
 El portal le da al emprendedor un **conjunto de formularios prediseñados** para registrar la operación diaria de su negocio (compras, ventas, producción, servicios, costos y personal) y un **tablero web** donde ve los resultados: stock, rentabilidad y punto de equilibrio.
@@ -134,3 +105,32 @@ Ver [CONTRIBUTING.md](CONTRIBUTING.md). Los cambios se registran en [CHANGELOG.m
 ## Licencia
 
 [MIT](LICENSE)
+
+---
+
+## 📱 Lo que se viene: versión mobile
+
+Estamos desarrollando la **nueva versión del portal como app para Android**. Mantiene la identidad visual y la lógica de negocio, pero deja atrás las limitaciones de Google Forms y Sheets.
+
+<div align="center">
+
+[![Descargar APK de prueba](https://img.shields.io/badge/Descargar-APK%20de%20prueba-c44384?style=for-the-badge&logo=android&logoColor=white)](https://drive.google.com/drive/folders/1ViRw0z5d4KDwoDuKwh_sy7y8LsGgKHmn?usp=sharing)
+
+<img src="docs/img/mobile/bienvenida.png" width="200" alt="Pantalla de bienvenida">&nbsp;
+<img src="docs/img/mobile/inicio.png" width="200" alt="Inicio con el resultado del mes y el punto de equilibrio">&nbsp;
+<img src="docs/img/mobile/registrar-venta.png" width="200" alt="Formulario de nueva venta">&nbsp;
+<img src="docs/img/mobile/punto-equilibrio.png" width="200" alt="Detalle del punto de equilibrio">
+
+</div>
+
+| Hoy (Apps Script) | Versión mobile |
+|---|---|
+| Instalación de ~3 minutos con triggers encadenados | Tu espacio se crea al instante |
+| Google Forms genéricos | Formularios propios que validan en el momento (stock disponible, insumos de la receta) |
+| Resultados que tardan en actualizarse en Sheets | Stock, costos y punto de equilibrio recalculados al instante |
+| Requiere conexión | Funciona sin conexión |
+| Hoja de Resultados compartida por enlace | Exportación a Excel bajo demanda, compatible con Google Sheets |
+
+**Cómo probarla:** descargá `app-debug.apk` desde el enlace, abrila en un celular Android y aceptá instalar apps de origen desconocido. Después tocá **"Explorar con datos de ejemplo"** para recorrerla con un emprendimiento ficticio que tiene 6 meses de historia.
+
+> Es un **prototipo de demostración**: el ingreso es simulado y los datos se guardan solo en el celular. Por ahora incluye el modelo *Productor de bienes*. Construido con Angular, Ionic y Capacitor.
